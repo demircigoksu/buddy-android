@@ -873,6 +873,15 @@ final class Prefs {
         sp(c).edit().putBoolean("onboarded", on).apply();
     }
 
+    /** The tour (TutorialActivity) was seen or skipped. */
+    static boolean tourSeen(Context c) {
+        return sp(c).getBoolean("tour_seen", false);
+    }
+
+    static void setTourSeen(Context c, boolean on) {
+        sp(c).edit().putBoolean("tour_seen", on).apply();
+    }
+
     /** Numbering of onboard_step: 1 = Termux-era steps (1.x), 2 = since 2.0. */
     static int onboardVersion(Context c) {
         return sp(c).getInt("onboard_v", sp(c).contains("onboard_step") ? 1 : 2);

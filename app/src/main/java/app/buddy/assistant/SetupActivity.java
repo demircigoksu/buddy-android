@@ -1583,6 +1583,16 @@ public class SetupActivity extends Screen implements Account.Listener, RemoteSes
             ex.addView(upd, full());
             ex.addView(divider(), lineParams());
         }
+        LinearLayout tour = listRow(this);
+        tour.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout tx = column(this);
+        tx.addView(title(this, getString(R.string.tour_row), 15));
+        tx.addView(text(this, getString(R.string.tour_row_info), 13, MUTED), topGap(2));
+        tour.addView(tx, weight1());
+        tour.addView(icon(this, R.drawable.ms_chevron_right, MUTED, 20));
+        tour.setOnClickListener(v -> startActivity(new Intent(this, TutorialActivity.class).putExtra("again", true)));
+        ex.addView(tour, full());
+        ex.addView(divider(), lineParams());
         LinearLayout help = listRow(this);
         help.setGravity(Gravity.CENTER_VERTICAL);
         LinearLayout hp = column(this);

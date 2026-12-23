@@ -29,7 +29,7 @@
     <!-- Two example requests a user could type. Translate them naturally and use your language's quotation marks. -->
     <string name="onboarding_welcome_ask_text">\"Reply to Sam that I\'m late\", \"add milk to my basket\".</string>
     <string name="onboarding_welcome_plan_title">Your own plan, no API key</string>
-    <string name="onboarding_welcome_plan_text">Runs Claude Code from your Claude subscription. Codex with a ChatGPT plan, Antigravity with a Google account, Grok with a Google or X account, Copilot with a GitHub account, Pi with a plan or API key you connect, and OpenCode\'s free models work too.</string>
+    <string name="onboarding_welcome_plan_text">Works with your Claude, ChatGPT, Google, Grok, GitHub, Mistral or Meta account. No account? OpenCode has free models.</string>
     <string name="onboarding_welcome_control_title">You stay in control</string>
     <string name="onboarding_welcome_control_text">Sending, posting, buying and deleting always ask first.</string>
     <!-- Small lowercase mono line under the list. -->
@@ -84,7 +84,7 @@
     <!-- "App info" = the button below (onboarding_app_info). "Allow restricted settings" = Android's own menu item; ⋮ = the three-dot menu. -->
     <string name="onboarding_access_greyed_text">Android blocks this for apps installed from a file. Tap App info (below), then ⋮ in the top right → Allow restricted settings, and try again.</string>
     <!-- Numbered steps, one per line. Same names as in onboarding_access_greyed_text. -->
-    <string name="onboarding_access_restricted_steps">1. Tap App info below.\n2. Tap ⋮ in the top right → Allow restricted settings.\n3. Come back and open accessibility settings again.</string>
+    <string name="onboarding_access_restricted_steps">Android does this to apps installed from a file.\n1. In the accessibility list, tap Buddy assistant once and close the warning. The next option only shows after that.\n2. Come back and tap App info below.\n3. Tap ⋮ in the top right → Allow restricted settings.\n4. Come back and open accessibility settings again.</string>
     <!-- Button: opens Android's App info page for Buddy. Use Android's name for that page. -->
     <string name="onboarding_app_info">App info</string>
 
@@ -3864,4 +3864,79 @@
     <string name="web_on_phone">Do this on the phone.</string>
     <string name="web_confirm_change">Allow this change from %1$s?</string>
     <string name="web_unchanged">The change wasn’t made.</string>
+    <!-- the tour, and what the setup guide explains since 2.9.1.2 -->
+    <string name="tour_skip">Skip</string>
+    <string name="tour_close">Close</string>
+    <string name="tour_next">Next</string>
+    <string name="tour_back">Back</string>
+    <string name="tour_to_setup">Start setup</string>
+    <string name="tour_row">Show the tour again</string>
+    <string name="tour_row_info">What Buddy does and how you stay in charge</string>
+    <string name="tour_bubble_title">A bubble over every app</string>
+    <string name="tour_bubble_text">Tap the bubble wherever you are and write what you need, the way you\'d tell a friend.</string>
+    <string name="tour_bubble_tip">In the way? Drag it to the ✕ at the bottom to hide it.</string>
+    <string name="tour_work_title">Buddy does it, you watch</string>
+    <string name="tour_work_text">It opens the app, taps and types for you. You see each step as it happens.</string>
+    <string name="tour_work_tip">Good first tasks: read a setting, find a message, set an alarm.</string>
+    <string name="tour_ask_title">It asks before it sends</string>
+    <string name="tour_ask_text">In messaging, shopping, payment and banking apps, Buddy shows a card before it sends, posts, buys or deletes, and waits for your answer.</string>
+    <string name="tour_ask_tip">Read the card before you allow it. Agents can make mistakes.</string>
+    <string name="tour_stop_title">Touch the screen and it stops</string>
+    <string name="tour_stop_text">The phone is always yours. Touch it while Buddy works and Buddy pauses. Stop ends the task.</string>
+    <string name="tour_stop_tip">Do PIN and password steps yourself, and don\'t write them in a chat.</string>
+    <string name="tour_ready_title">Have these ready</string>
+    <string name="tour_ready_text">Setup has six short steps. You can leave and come back, it remembers where you were.</string>
+    <string name="tour_need_wifi">Wi-Fi</string>
+    <string name="tour_need_wifi_text">The agent downloads once, about 150 to 420 MB depending on which one you pick.</string>
+    <string name="tour_need_account">An account for your agent</string>
+    <string name="tour_need_account_text">Claude, ChatGPT, Google or another one. No account? OpenCode has free models.</string>
+    <string name="tour_need_access">The accessibility permission</string>
+    <string name="tour_need_access_text">Android asks you to turn it on by hand. The next steps show where it is.</string>
+    <string name="tour_need_time">About 5 minutes</string>
+    <string name="tour_need_time_text">Longer on a slow connection.</string>
+    <string name="tour_art_ask">Tell Sam I\'m running late</string>
+    <string name="tour_art_step1">Opened Messages</string>
+    <string name="tour_art_step2">Found Sam</string>
+    <string name="tour_art_step3">Wrote the message</string>
+    <string name="tour_art_confirm">Send this message?</string>
+    <string name="tour_art_to">To Sam</string>
+    <string name="tour_art_message">I\'m running late</string>
+    <string name="tour_art_sent">Sent with your OK</string>
+    <string name="tour_art_working">Working…</string>
+    <string name="tour_art_paused">Paused</string>
+    <string name="onboarding_progress_named">Step %1$d of %2$d · %3$s</string>
+    <string name="onboarding_name_agent">Your agent</string>
+    <string name="onboarding_name_access">Accessibility</string>
+    <string name="onboarding_name_install">Install and sign in</string>
+    <string name="onboarding_name_background">Battery</string>
+    <string name="onboarding_name_safety">Approvals</string>
+    <string name="onboarding_name_try">First task</string>
+    <string name="onboarding_brain_more">Show %1$d more</string>
+    <string name="onboarding_brain_unsure">Not sure? Pick the one whose account you already have. Without any account, pick OpenCode.</string>
+    <string name="onboarding_access_step1">Tap the button below. Android\'s accessibility settings open.</string>
+    <string name="onboarding_access_step2">Open \"Downloaded apps\" (on some phones \"Installed apps\").</string>
+    <string name="onboarding_access_step2_xiaomi">Scroll down and open \"Downloaded apps\".</string>
+    <string name="onboarding_access_step2_samsung">Open \"Installed apps\".</string>
+    <string name="onboarding_access_step3">Tap \"%1$s\" and turn its switch on.</string>
+    <string name="onboarding_access_step4">Confirm Android\'s warning, then come back here. Buddy notices by itself.</string>
+    <string name="onboarding_access_still_off">\"%1$s\" is still off. Go through the steps below once more.</string>
+    <string name="onboarding_check_online">Connected</string>
+    <string name="onboarding_check_metered">You\'re on a connection that may cost you data. Wi-Fi is better.</string>
+    <string name="onboarding_check_offline">No internet. Connect to Wi-Fi first.</string>
+    <string name="onboarding_check_room">%1$s free, enough</string>
+    <string name="onboarding_check_no_room">Only %1$s free. Make some room first (1.5 GB is comfortable).</string>
+    <string name="onboarding_maker_xiaomi_title">One more switch on Xiaomi, Redmi and POCO</string>
+    <string name="onboarding_maker_xiaomi_text">These phones stop apps in the background on their own. Find Buddy in the \"Autostart\" list and turn it on. Buddy can\'t see this switch, so check it yourself.</string>
+    <string name="onboarding_maker_xiaomi_open">Open the Autostart list</string>
+    <string name="onboarding_maker_samsung_title">One more setting on Samsung</string>
+    <string name="onboarding_maker_samsung_text">Samsung puts apps you rarely open to sleep. In App info → Battery, choose \"Unrestricted\".</string>
+    <string name="onboarding_maker_other_title">Your phone may have one more switch</string>
+    <string name="onboarding_maker_other_text">Some makers stop background apps on their own. In App info → Battery, allow background activity and autostart if they\'re there.</string>
+    <string name="onboarding_almost_title">Ready, with one thing left</string>
+    <string name="onboarding_almost_text">Chats work. Without the battery permission your phone may stop a long task.</string>
+    <string name="onboarding_missing_title">Not ready yet</string>
+    <string name="onboarding_missing_text">Buddy can\'t do tasks until these are done.</string>
+    <string name="onboarding_fix_missing">Finish what\'s missing</string>
+    <string name="onboarding_sum_done">Done</string>
+    <string name="onboarding_sum_fix">Fix</string>
 </resources>

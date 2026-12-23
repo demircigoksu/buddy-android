@@ -159,6 +159,11 @@
             android:name=".MonitorActivity"
             android:exported="false" />
 
+        <!-- the tour before the setup guide, and from Settings again -->
+        <activity
+            android:name=".TutorialActivity"
+            android:exported="false" />
+
         <activity
             android:name=".TranscriptActivity"
             android:exported="false" />

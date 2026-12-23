@@ -8,7 +8,7 @@ Bu fork'un amacı, Buddy'yi açık kaynak kodundan kendim derleyip kendi anahtar
 
 | Bilgi | Değer |
 |---|---|
-| Sürüm | 2.9.1.1 (versionCode 56101) |
+| Sürüm | 2.9.1.2 (versionCode 56102) |
 | Kaynak commit | `cba0dd17642475e7bfee8787cf55423b043179d5` (20.12.2026) |
 | Çeşit | `github` (bu fork'un release'lerinden kendini günceller) |
 | Paket adı | `app.buddy.assistant` |
@@ -20,6 +20,8 @@ Bu fork'un amacı, Buddy'yi açık kaynak kodundan kendim derleyip kendi anahtar
 - Güncellemeler asıl depodan değil bu fork'un son release'inden gelir (`Updates.java`). APK aynı anahtarla imzalı değilse Android kurmaz.
 - `update_buddy` aracı, kullanıcı "Android penceresi olmadan kur" ayarını açtıysa Buddy'nin kendi onay kartını gösterir ve onaydan sonra güncellemeyi arka plan modunun yardımcısıyla kurar.
 - `/root/.buddy/autostart.sh` dosyası varsa Buddy'nin hizmeti her başladığında çalıştırılır (`Autostart.java`). Dosya yoksa hiçbir şey olmaz.
+- İlk açılışta kurulumdan önce beş ekranlık tanıtım (`TutorialActivity.java`, çizimleri `TourArt.java`). Ayarlar > Yedekleme ve hakkında bölümünden yeniden açılır.
+- Kurulum rehberi (`OnboardingActivity.java`): adım çubuğu, telefon markasına göre erişilebilirlik adımları, indirme öncesi bağlantı ve yer kontrolü, Xiaomi/Samsung gibi telefonların ek pil ayarı, sonda eksiklerin listesi. Android 13 ve üstünde Geri artık rehberi kapatmaz, önceki adıma döner. Yeni metinler Türkçe ve İngilizcedir, diğer dillerde İngilizce görünür.
 - Sürüm numarası: asıl sürüm + kendi sıra numaram (2.9.1.1). versionCode: asıl kod x 100 + sıra.
 - Etiketlerde GitHub Actions derlemesi kapalı, release'ler elle imzalanır.
 
@@ -46,4 +48,4 @@ Bu fork'un amacı, Buddy'yi açık kaynak kodundan kendim derleyip kendi anahtar
 
 ## English
 
-This is an unofficial fork of [ghorbelhamdi/buddy-android](https://github.com/ghorbelhamdi/buddy-android). It is based on commit `cba0dd1` (2.9.1) with small changes: updates come from this fork, `update_buddy` can install after a confirmation card, and an optional start-up script runs with the service. The release APK is built from source (`github` flavor) and signed with my own key, so it cannot be installed over the official Buddy. All credit for Buddy goes to its original author.
+This is an unofficial fork of [ghorbelhamdi/buddy-android](https://github.com/ghorbelhamdi/buddy-android). It is based on commit `cba0dd1` (2.9.1) with small changes: updates come from this fork, `update_buddy` can install after a confirmation card, an optional start-up script runs with the service, and first-time users get a short tour and a clearer setup guide. The release APK is built from source (`github` flavor) and signed with my own key, so it cannot be installed over the official Buddy. All credit for Buddy goes to its original author.
