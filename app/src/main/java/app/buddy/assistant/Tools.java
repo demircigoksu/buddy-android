@@ -420,10 +420,11 @@ final class Tools {
                             + "the user asks to update Buddy or whether there's a new version.", props()));
         } else {
             t.put(tool("update_buddy",
-                    "Check whether a newer Buddy is out (the official GitHub release) and what's new; with install=true, "
-                            + "download it and open Android's installer. Use it when the user asks to update Buddy or whether "
-                            + "there's a new version. Only the user can tap Update.",
-                    props().put("install", boolProp("true: download the update and open the installer (after the user said yes)"))));
+                    "Check whether a newer Buddy is out (this fork's GitHub release) and what's new; with install=true, "
+                            + "download it and open Android's installer, where only the user can tap Update. If the user "
+                            + "turned on installs without Android's dialog, Buddy asks them on its own card instead and "
+                            + "installs it itself. Use it when the user asks to update Buddy or whether there's a new version.",
+                    props().put("install", boolProp("true: download the update and ask the user to install it (after the user said yes)"))));
         }
         t.put(tool("wait_for_install",
                 "After opening the Android installer for an APK, wait until the user has tapped Install/Update and confirmed. "
@@ -3563,13 +3564,19 @@ final class Tools {
             return "Couldn't reach GitHub to check for updates (" + e.getMessage() + "). " + Updates.MANUAL;
         }
         String head = "Installed: Buddy " + BuildInfo.VERSION + ". Latest release: " + r.version + ".";
+        String failed = updateFailed;
+        updateFailed = null;
+        if (failed != null) head += " The last install through background mode's helper didn't work: " + failed + ".";
         if (!r.newer()) return head + " Buddy is up to date.";
         if (!install) {
             return head + " An update is available. What's new:\n" + r.notes + "\n\nAsk the user if they want it now; "
                     + "if yes, call update_buddy with install=true.";
         }
         svc.showStatus(svc.getString(R.string.tools_status_downloading, r.version));
-        String res = Updates.install(svc, r);
+        String res = Updates.fetch(svc, r, false);
+        if (res != null) return res + " " + Updates.MANUAL;
+        if (quietInstalls()) return updateQuietly(r);
+        res = Updates.openInstaller(svc, FilesProvider.apkFile(svc));
         if (Updates.NEEDS_PERMISSION.equals(res)) {
             return "Downloaded Buddy " + r.version + ", but Buddy isn't allowed to install apps yet. Android's settings page "
                     + "for that is open now: ask the user to turn on 'Allow from this source' for Buddy, then call "
@@ -3579,6 +3586,38 @@ final class Tools {
         return "The installer is open with Buddy " + r.version + ". Tell the user now, in one line, to tap Update (only "
                 + "they can): Buddy restarts once it's installed, which ends this task, and their chats stay. Then stop; "
                 + "don't call wait_for_install.";
+    }
+
+    /** What Android's pm said when the last update through the helper didn't install (told at the next update_buddy). */
+    private static volatile String updateFailed;
+
+    /**
+     * update_buddy when the user chose installs without Android's dialog: Buddy's own card, and after their yes the
+     * helper replaces Buddy and opens it again. The install starts a moment later, so this answer still gets out:
+     * replacing Buddy ends this process, and with it every connection to the phone.
+     */
+    private String updateQuietly(Updates.Release r) {
+        String answer;
+        try {
+            answer = svc.askConfirm(svc.getString(R.string.tools_card_install, "• Buddy · " + svc.getPackageName() + " · "
+                    + BuildInfo.VERSION + " → " + Untrusted.line(r.version)), false);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            return "Not installed: stopped while the card waited.";
+        }
+        if (!answer.startsWith("APPROVED")) return "Not installed. " + answer;
+        new Thread(() -> {
+            try {
+                Thread.sleep(2000);
+            } catch (InterruptedException e) {
+                return;
+            }
+            Updates.cancel(svc);
+            String said = Background.installSelf(svc, FilesProvider.apkFile(svc)); // (comes back only when it didn't install)
+            updateFailed = said == null ? "the helper didn't answer" : said;
+        }, "update-buddy").start();
+        return "The user said yes: Buddy " + r.version + " is being installed now. Buddy restarts, so this connection ends "
+                + "for a minute or so. Afterwards call update_buddy without install to see which version runs.";
     }
 
     private static void copy(java.io.InputStream in, java.io.OutputStream o) throws java.io.IOException {

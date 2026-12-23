@@ -144,6 +144,7 @@ public class BuddyService extends AccessibilityService implements McpServer.Hand
         main.postDelayed(() -> RemoteSession.ensure(this), 4000);
         main.postDelayed(() -> SshServer.ensure(this), 4000);
         main.postDelayed(() -> CodexRemote.ensure(this), 4000);
+        main.postDelayed(() -> Autostart.ensure(this), 6000);
         main.postDelayed(updateCheck, 20_000);
         Schedules.serviceStarted(this); // scheduled tasks' alarms, again after an update or a restart
         WarmUp.start(this); // the on-phone engine reads an agent's saved instructions again after an update

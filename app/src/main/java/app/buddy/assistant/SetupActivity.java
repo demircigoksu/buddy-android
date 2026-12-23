@@ -2456,7 +2456,7 @@ public class SetupActivity extends Screen implements Account.Listener, RemoteSes
     }
 
     /** The bundled components (third_party/ in the repo, packed into the APK) and their licence texts. */
-    static final String GUIDE_URL = Updates.REPO + "/blob/main/docs/GUIDE.md";
+    static final String GUIDE_URL = Updates.UPSTREAM + "/blob/main/docs/GUIDE.md";
 
     static String licenceText(android.content.Context c) {
         StringBuilder sb = new StringBuilder();

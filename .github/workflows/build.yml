@@ -3,7 +3,7 @@ name: Build
 on:
   push:
     branches: [main]
-    tags: ["v*"]
+    # (no tags: this fork's releases are signed on the owner's computer, CI has no key and would attach unsigned APKs)
   pull_request:
   workflow_dispatch:
 

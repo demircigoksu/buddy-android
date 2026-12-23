@@ -33,16 +33,18 @@ import java.net.URL;
 import static app.buddy.assistant.Ui.*;
 
 /**
- * Buddy's own updates, only ever from its official GitHub release (Android also refuses an APK that isn't signed
- * like the installed one). Used by the update_buddy tool, the daily check behind the "update available"
- * notification (Settings → Update notices), and the sheet that notification opens.
+ * Buddy's own updates, only ever from this fork's GitHub releases (Android also refuses an APK that isn't signed
+ * like the installed one: this build has the fork's own key, so the original project's APK could never install over it).
+ * Used by the update_buddy tool, the daily check behind the "update available" notification (Settings → Update notices), and the sheet that notification opens.
  */
 public final class Updates extends BroadcastReceiver {
-    static final String REPO = "https://github.com/ghorbelhamdi/buddy-android";
+    /** Where this build comes from and gets its updates. */
+    static final String REPO = "https://github.com/demircigoksu/buddy-android";
+    /** The original project: its guide. */
+    static final String UPSTREAM = "https://github.com/ghorbelhamdi/buddy-android";
     /** For the agent (update_buddy), so English; the sheet shows R.string.update_failed_manual instead. */
-    static final String MANUAL = "You can also get it at " + REPO + "/releases/latest (buddy.apk), or with Obtainium "
-            + "for automatic updates (see " + REPO + "#updating).";
-    private static final String API = "https://api.github.com/repos/ghorbelhamdi/buddy-android/releases/latest";
+    static final String MANUAL = "You can also get it at " + REPO + "/releases/latest (buddy.apk).";
+    private static final String API = "https://api.github.com/repos/demircigoksu/buddy-android/releases/latest";
     private static final String CHANNEL = "updates", ACTION_MUTE = "app.buddy.assistant.MUTE_UPDATES";
     private static final int ID = 3;
     private static final long DAY = 24 * 3600_000L;
@@ -93,6 +95,22 @@ public final class Updates extends BroadcastReceiver {
 
     /** {@link #install(Context, Release)}; with user, what went wrong is in the user's language (for the sheet). */
     private static String install(Context c, Release r, boolean user) {
+        String bad = fetch(c, r, user);
+        if (bad != null) return bad;
+        File out = FilesProvider.apkFile(c);
+        // the user's own tap on Update, and they chose installs without Android's dialog: the helper installs it and
+        // opens Buddy again. That only comes back when it didn't install; Android's installer is then the way, as ever.
+        // (an agent's update_buddy gets there too, but only through Buddy's own card: see Tools.updateBuddy)
+        quietSaid = null;
+        if (user && Prefs.quietInstall(c) && Background.alive(c)) {
+            cancel(c); // (the "update available" notice: Buddy is replaced before it could take it down)
+            quietSaid = Background.installSelf(c, out);
+        }
+        return openInstaller(c, out);
+    }
+
+    /** Downloads the release's buddy.apk and checks that it is a newer Buddy: null, or what is wrong with it. */
+    static String fetch(Context c, Release r, boolean user) {
         if (r.apkUrl == null) return user ? c.getString(R.string.update_error_no_apk) : "The release has no buddy.apk yet.";
         File out = FilesProvider.apkFile(c);
         try {
@@ -113,14 +131,11 @@ public final class Updates extends BroadcastReceiver {
             return user ? c.getString(R.string.update_error_not_newer)
                     : "The downloaded file isn't a newer Buddy, so it wasn't opened.";
         }
-        // the user's own tap on Update, and they chose installs without Android's dialog: the helper installs it and
-        // opens Buddy again. That only comes back when it didn't install; Android's installer is then the way, as ever.
-        // (an agent's update_buddy still opens the installer: its word that the user said yes isn't the user's tap)
-        quietSaid = null;
-        if (user && Prefs.quietInstall(c) && Background.alive(c)) {
-            cancel(c); // (the "update available" notice: Buddy is replaced before it could take it down)
-            quietSaid = Background.installSelf(c, out);
-        }
+        return null;
+    }
+
+    /** Android's own installer, for the APK that {@link #fetch} left. */
+    static String openInstaller(Context c, File out) {
         if (!c.getPackageManager().canRequestPackageInstalls()) {
             Background.startOnUserScreen(c, new Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
                     Uri.parse("package:" + c.getPackageName())).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
